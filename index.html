@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swap — JSON ⇄ CSV converter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">⇄</span>
+      <span class="brand-name">Swap</span>
+    </div>
+    <div class="mode-toggle" role="tablist">
+      <button class="mode-btn active" data-mode="json2csv" role="tab" aria-selected="true">JSON → CSV</button>
+      <button class="mode-btn" data-mode="csv2json" role="tab" aria-selected="false">CSV → JSON</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <!-- INPUT PANEL -->
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <h2 id="inputLabel">JSON input</h2>
+        <div class="panel-actions">
+          <label class="file-btn">
+            Upload file
+            <input type="file" id="fileInput" accept=".json,.csv,.txt" hidden>
+          </label>
+          <button class="ghost-btn" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <textarea id="inputArea" spellcheck="false" placeholder='Paste JSON here, e.g. [{"name":"Ada","age":30}]'></textarea>
+
+      <div class="options" id="jsonOptions">
+        <label class="opt">
+          <input type="checkbox" id="flattenToggle" checked>
+          Flatten nested fields (dot notation)
+        </label>
+      </div>
+
+      <div class="options hidden" id="csvOptions">
+        <label class="opt">
+          <input type="checkbox" id="typeInferToggle" checked>
+          Infer types (numbers / booleans)
+        </label>
+        <label class="opt">
+          <input type="checkbox" id="headerToggle" checked>
+          First row is header
+        </label>
+        <label class="opt">
+          <input type="checkbox" id="unflattenToggle" checked>
+          Unflatten fields (dot notation)
+        </label>
+        <label class="opt">
+          <input type="checkbox" id="parseJsonStringsToggle" checked>
+          Parse stringified JSON
+        </label>
+      </div>
+
+      <div class="run-row">
+        <button class="primary-btn" id="convertBtn">Convert</button>
+        <span class="timer" id="timerDisplay"></span>
+      </div>
+      <p class="error-msg" id="errorMsg"></p>
+    </section>
+
+    <!-- OUTPUT PANEL -->
+    <section class="panel output-panel">
+      <div class="panel-head">
+        <h2 id="outputLabel">CSV output</h2>
+        <div class="panel-actions">
+          <span class="row-count" id="rowCount"></span>
+          <button class="ghost-btn" id="downloadBtn" disabled>Download</button>
+          <button class="ghost-btn" id="copyBtn" disabled>Copy</button>
+        </div>
+      </div>
+
+      <div class="viewer-wrap">
+        <div class="viewer-placeholder" id="viewerPlaceholder">
+          Converted output will appear here — rendered as a virtualized, scrollable view so even 10MB+ files stay smooth.
+        </div>
+        <div class="viewer" id="viewer" hidden>
+          <div class="viewer-scroll" id="viewerScroll">
+            <div class="viewer-spacer" id="viewerSpacer"></div>
+            <div class="viewer-rows" id="viewerRows"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footbar">
+    Runs entirely in your browser. Nothing is uploaded anywhere.
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
